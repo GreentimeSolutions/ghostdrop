@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07090f" />
+  <meta name="description" content="GhostDrop creates burn-after-reading encrypted links. Your secret is encrypted in your browser, the key stays in the link, and the drop is destroyed after one read. Part of the Youcognito Virtual Privacy Ecosystem." />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <title>GhostDrop | Youcognito Virtual Privacy Ecosystem</title>
+  <link rel="canonical" href="https://ghostdrop-beta.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ghostdrop-beta.vercel.app/" />
+  <meta property="og:site_name" content="GhostDrop · Youcognito" />
+  <meta property="og:title" content="GhostDrop | Burn-After-Reading Encrypted Links" />
+  <meta property="og:description" content="Send a secret note as a link that self-destructs after one read. Zero-knowledge encryption in your browser. First drop is free. Built on Base." />
+  <meta property="og:image" content="https://ghostdrop-beta.vercel.app/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="GhostDrop: burn-after-reading zero-knowledge encrypted links. Built on Base." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GhostDrop | Burn-After-Reading Encrypted Links" />
+  <meta name="twitter:description" content="Send a secret note as a link that self-destructs after one read. Zero-knowledge encryption in your browser. First drop is free. Built on Base." />
+  <meta name="twitter:image" content="https://ghostdrop-beta.vercel.app/og-preview.png" />
+  <meta name="twitter:image:alt" content="GhostDrop: burn-after-reading zero-knowledge encrypted links. Built on Base." />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <main class="app">
+    <header class="top">
+      <div class="brand">
+        <img class="logo" src="/youcog-ghost-icon.png" alt="" aria-hidden="true" width="46" height="46" />
+        <div>
+          <h1>GhostDrop</h1>
+          <a class="eco" href="https://youcognito.com" target="_blank" rel="noopener">Part of the Youcognito Virtual Privacy Ecosystem</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero" id="hero">
+      <p>Send a secret as a link that <strong>burns after one read</strong>. Encrypted in your browser, and the key never leaves the link. <strong>Your first drop is free.</strong></p>
+    </section>
+
+    <section class="panel" id="createPanel">
+      <div class="card" id="createCard">
+        <div class="card-head"><span class="step">1</span><h2>Write your secret</h2><span class="badge free" id="freeBadge">First drop free</span></div>
+        <label class="lbl" for="secretInput">Secret note</label>
+        <textarea id="secretInput" rows="5" maxlength="20000" placeholder="Password, backup note, private message..." autocomplete="off" spellcheck="false"></textarea>
+        <div class="row-between"><span id="byteCount" class="muted small">0 / 16,384 bytes</span></div>
+
+        <span class="lbl" id="expiryLabel">Self-destruct if unread after</span>
+        <div class="seg" role="radiogroup" aria-labelledby="expiryLabel">
+          <label><input type="radio" name="expiry" value="1h" /><span>1 hour</span></label>
+          <label><input type="radio" name="expiry" value="24h" checked /><span>24 hours</span></label>
+          <label><input type="radio" name="expiry" value="7d" /><span>7 days</span></label>
+        </div>
+
+        <label class="lbl" for="passInput">Optional passphrase</label>
+        <div class="field-wrap">
+          <input id="passInput" type="password" placeholder="Leave empty for no passphrase" autocomplete="new-password" />
+          <button class="eye" id="togglePass" type="button" aria-label="Show passphrase">Show</button>
+        </div>
+        <p class="muted small" style="margin:6px 0 0">With a passphrase, the recipient needs both the link and the passphrase. Share the passphrase separately.</p>
+
+        <button id="createBtn" class="btn primary big" type="button" style="margin-top:14px">Create Burn-After-Reading Link</button>
+        <button id="demoBtn" class="btn secondary" type="button" style="margin-top:10px">Quick Self-Test Demo</button>
+        <p class="muted small" style="margin:6px 0 0">The demo creates a sample drop and opens it, so you can try Reveal &amp; Burn in two taps.</p>
+        <p id="createStatus" class="status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="card" id="gateCard" hidden>
+        <div class="card-head"><span class="step">1</span><h2 id="gateTitle">Free Drop Used</h2></div>
+        <p id="gateStatus" class="status locked" role="status" aria-live="polite">Your free first drop has been used. Donate on Base or connect a wallet holding 10,000,000 YOUCOG to create more drops.</p>
+        <div id="gateSupport" class="support" hidden></div>
+        <div id="passOptions" class="pass-options">
+          <div class="path">
+            <h3>10,000,000 YOUCOG Community Token Pass</h3>
+            <button id="connectWallet" class="btn secondary" type="button">Connect Base Wallet</button>
+            <div class="or"><span>or check any Base address</span></div>
+            <label class="lbl" for="manualAddress">Base wallet address</label>
+            <div class="inline">
+              <input id="manualAddress" type="text" placeholder="0x..." autocomplete="off" autocapitalize="off" spellcheck="false" />
+              <button id="checkAddress" class="btn secondary" type="button">Check</button>
+            </div>
+          </div>
+          <div class="path">
+            <h3>Voluntary USDC Donation on Base</h3>
+            <label class="lbl" for="txHashInput">Base USDC donation transaction hash</label>
+            <div class="inline">
+              <input id="txHashInput" type="text" placeholder="0x..." autocomplete="off" autocapitalize="off" spellcheck="false" />
+              <button id="verifyTx" class="btn secondary" type="button">Verify</button>
+            </div>
+            <p class="muted small">A verified donation of 1.00 USDC or more on Base to <span class="mono pay-addr"></span> unlocks more drops.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card result" id="linkCard" hidden>
+        <div class="card-head"><span class="step ok">&#10003;</span><h2>Your GhostDrop link is ready</h2></div>
+        <p class="muted small">Anyone who opens this link can read the secret once. After that it is permanently destroyed.</p>
+        <p class="link-box mono" id="linkOut"></p>
+        <div class="btn-row">
+          <button id="copyLinkBtn" class="btn primary" type="button">Copy Link</button>
+          <button id="shareLinkBtn" class="btn secondary" type="button">Share</button>
+        </div>
+        <p id="linkMeta" class="muted small" style="margin-top:10px"></p>
+        <a id="openDropBtn" class="btn secondary" style="margin-top:10px" href="#">Open This Drop</a>
+        <button id="newDropBtn" class="btn ghost" type="button" style="margin-top:10px;width:100%">Create Another Drop</button>
+        <div id="postCreateSupport" class="support" hidden></div>
+      </div>
+    </section>
+
+    <section class="card ecosystem">
+      <h2>Youcognito Privacy Suite</h2>
+      <div class="suite" role="navigation" aria-label="Youcognito Privacy Suite">
+        <a class="suite-item" href="https://ghostvault-zeta.vercel.app" target="_blank" rel="noopener"><span class="badge free">App 1</span><strong>GhostVault</strong><span>Hide a secret inside a photo</span></a>
+        <a class="suite-item" href="https://ghostscrub-taupe.vercel.app" target="_blank" rel="noopener"><span class="badge free">App 2</span><strong>GhostScrub</strong><span>Strip photo metadata leaks</span></a>
+        <span class="suite-item current" aria-current="page"><span class="badge soon">App 3</span><strong>GhostDrop</strong><span>Burn-after-reading links</span></span>
+      </div>
+      <a class="btn secondary" href="https://youcognito.com" target="_blank" rel="noopener">Visit youcognito.com</a>
+    </section>
+
+    <footer class="foot">
+      <p class="built-on"><span class="base-mark" aria-hidden="true"></span>Built on Base · Youcognito Virtual Privacy Ecosystem</p>
+      <p>Secrets are encrypted in your browser. GhostDrop servers only store scrambled ciphertext, never your secret or its key.</p>
+      <nav class="eco-links" aria-label="Ecosystem">
+        <a href="https://youcognito.com" target="_blank" rel="noopener">youcognito.com</a>
+        <a href="https://ghostvault-zeta.vercel.app" target="_blank" rel="noopener">GhostVault</a>
+        <a href="https://ghostscrub-taupe.vercel.app" target="_blank" rel="noopener">GhostScrub</a>
+        <span aria-current="page">GhostDrop</span>
+      </nav>
+    </footer>
+  </main>
+
+  <template id="supportTemplate">
+    <div class="support-inner">
+      <p class="support-kicker" data-kicker>Thanks for trying GhostDrop</p>
+      <h3 class="support-title" data-title>Enjoyed your free drop?</h3>
+      <div class="support-block">
+        <h4>Support the Base privacy ecosystem</h4>
+        <p class="muted small">If GhostDrop was useful, consider a voluntary donation to support the Base privacy ecosystem.</p>
+        <p class="addr-line"><span class="mono pay-addr"></span></p>
+        <div class="btn-row">
+          <button class="btn secondary donate-btn" type="button">Donate $1 USDC on Base</button>
+          <button class="btn secondary copy-addr-btn" type="button">Copy Base Address</button>
+        </div>
+        <p class="status donate-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="support-block mission">
+        <h4>Hold 10,000,000 YOUCOG</h4>
+        <p class="muted small">Hold 10,000,000 YOUCOG, the Youcognito community token on Base (<span class="mono">0x92Bff5D88157114DfC4a0A00F3496AA7e2E7EbA3</span>), for unlimited GhostDrop links and to unlock the Deep AI Mission on youcognito.com.</p>
+        <a class="btn primary mission-btn" href="https://youcognito.com" target="_blank" rel="noopener">Open the Deep AI Mission on youcognito.com</a>
+      </div>
+    </div>
+  </template>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
